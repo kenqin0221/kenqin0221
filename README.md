@@ -1,3 +1,5 @@
+[**覃垦 · Ken Qin**](https://kenqin0221.github.io/)　 /　[项目作品](https://kenqin0221.github.io/#work)　 /　[个人经历](https://kenqin0221.github.io/#path)　 /　[读书与思考](https://kenqin0221.github.io/#reading)
+
 ## 人生格子图 · Life in Weeks
 
 [![人生周历，点击查看每天的格子图](./weeks.svg?v=2)](https://kenqin0221.github.io/kenqin0221/)
