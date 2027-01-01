@@ -4,31 +4,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>人生格子图 · Kenqin</title>
 <style>
+:root{color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:#f7f9f8;color:#18383c;font:15px/1.6 system-ui,sans-serif}
+body{margin:0;background:#0d1117;color:#e6edf3;font:15px/1.6 system-ui,sans-serif}
 main{max-width:1260px;margin:auto;padding:32px 4vw}
 header,section,nav,aside{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header{font-size:13px;letter-spacing:.08em}
-a{color:#32675c;text-underline-offset:4px}
+a{color:#9dcaff;text-underline-offset:4px}
 h1,strong{font-size:clamp(28px,5vw,46px);letter-spacing:-.04em;margin:18px 0 0}
-p{margin:2px 0 18px;color:#476268}
+p{margin:2px 0 18px;color:#adbac7}
 nav{justify-content:flex-start;font-size:13px;gap:18px}
-i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px}
-aside{margin:18px 0 10px;position:sticky;top:0;background:#f7f9f8;padding:8px 0;border-bottom:1px solid #cad8d6}
-button,input{font:inherit;border:1px solid #c4d5d3;border-radius:6px;color:inherit;background:white;padding:5px 9px}
-button{cursor:pointer}
+i{display:inline-block;width:22px;height:11px;border-radius:2px;margin-right:5px}
+aside{margin:18px 0 10px;position:sticky;top:0;background:#0d1117;padding:8px 0;border-bottom:1px solid #30363d}
+button,input{font:inherit;border:1px solid #454e59;border-radius:6px;color:inherit;background:#161b22;padding:5px 9px}
+button{cursor:pointer;color:#ffd479}
+button:hover{border-color:#ffd479}
+strong{color:#ffd479;font-variant-numeric:tabular-nums}
+blockquote{margin:6px 0 14px;color:#cfdae5;font:18px/1.6 'Songti SC',serif;letter-spacing:.06em}
 output{font-weight:600}
 .grid{overflow:auto}
 canvas{width:100%;min-width:1140px;display:block;cursor:crosshair}
-small{display:block;margin-top:16px;color:#516b70}
+small{display:block;margin-top:16px;color:#9da9b7}
 </style>
 <main>
 <header><a href="https://github.com/kenqin0221">← Kenqin · GitHub</a><span id="stamp"></span></header>
 <section><h1>一生，一天一格</h1><strong></strong></section>
-<p></p><nav></nav>
+<blockquote></blockquote><p></p><nav></nav>
 <aside><div><input type="date" aria-label="选择日期"> <button>今天</button></div><output></output></aside>
 <div class="grid"><canvas aria-label="人生每日网格，每行一岁，可用日期框定位"></canvas></div>
-<small>每行从一岁开始时排到下一岁之前。移动指针或点选格子查看日期，也可以用日期框定位。手机上可左右滑动。日期按美国东部时间计算。</small>
+<small>每行从生日当天排到下次生日前一天。移动指针或点选格子查看日期，也可以用日期框定位。手机上可左右滑动。日期按美国东部时间计算。</small>
 </main>
 <script type="module" src="./daily.mjs"></script>
 </html>

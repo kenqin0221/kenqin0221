@@ -1,17 +1,21 @@
-import {calendar,day,bands,band,iso,eastern} from './calendar.mjs';
+import {calendar,day,bands,gold,reflection,band,iso,eastern} from './calendar.mjs';
 import {start,years,caption} from './config.mjs';
 
 const $=selector=>document.querySelector(selector);
 const canvas=$('canvas'), ctx=canvas.getContext('2d'), input=$('input');
 const today=eastern();
 const {rows,passed,total,percent,birth,now}=calendar(start,years,today);
+$('blockquote').textContent=reflection;
 $('#stamp').textContent=today+' · '+caption;
 $('strong').textContent=percent+'%';
 $('p').textContent=years+' 年里已度过 '+passed.toLocaleString()+' 天，剩余 '+(total-passed).toLocaleString()+' 天。';
-$('nav').innerHTML=[...bands,[0,'今天','#e39a20'],[0,'未来','#dde5e6']].map(([,name,color])=>`<span><i style="background:${color}"></i>${name}</span>`).join('');
+$('nav').innerHTML=bands.map(([age,name,color,future],i)=>{
+  const end=(bands[i+1]?.[0]??years)-1;
+  return `<span style="color:${color}"><i style="background:linear-gradient(90deg,${color} 50%,${future} 50%)"></i>${name}　${age}–${end} 岁</span>`;
+}).join('')+`<span>亮色为过去，暗色为未来</span><span style="color:${gold}">◆ 今天</span>`;
 input.min=start;
 input.max=iso(birth+(total-1)*day);
-const left=46,step=4,h=19,w=left+366*step+2;
+const left=91,step=4,h=19,w=left+366*step+2;
 canvas.width=w*2;
 canvas.height=years*h*2;
 ctx.scale(2,2);
@@ -21,13 +25,14 @@ function draw(row,selected){
   const y=age*h;
   ctx.clearRect(0,y,w,h);
   ctx.fillStyle=color;
-  if(age%5===0||age===band(age)[0]||age===years-1)ctx.fillText(age+'岁',0,y+14);
+  if(age===band(age)[0])ctx.fillText(band(age)[1],0,y+14);
+  if(age%5===0||age===band(age)[0]||age===years-1)ctx.fillText(age+'岁',45,y+14);
   for(let i=0;i<length;i++){
     const ms=from+i*day,x=left+i*step;
-    ctx.fillStyle=ms===now?'#e39a20':ms<now?color:'#dde5e6';
+    ctx.fillStyle=ms===now?gold:ms<now?color:row.future;
     ctx.fillRect(x,y+2,3,15);
     if(ms===selected){
-      ctx.strokeStyle='#122c35';
+      ctx.strokeStyle='#ffffff';
       ctx.strokeRect(x-1,y+1,5,17);
     }
   }

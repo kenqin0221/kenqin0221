@@ -1,30 +1,41 @@
 import {writeFileSync} from 'node:fs';
-import {calendar,day,bands,eastern} from './docs/calendar.mjs';
-import {start,years,caption} from './docs/config.mjs';
+import {calendar,day,bands,eastern,gold,reflection} from './docs/calendar.mjs';
+import {start,years} from './docs/config.mjs';
 
 const today=eastern();
 const {rows,passed,total,percent,now}=calendar(start,years,today);
-const height=135+years*10;
-let svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 ${height}" width="824" height="${height}" font-family="system-ui,sans-serif" fill="#203a40">
+const height=168+years*10+(bands.length-1)*14;
+let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="824" height="${height}" viewBox="0 0 824 ${height}" font-family="system-ui,sans-serif" fill="#e6edf3">
 <title>人生周历 · 已度过 ${passed} / ${total} 天</title>
-<rect width="100%" height="100%" rx="16" fill="#f8faf9"/>
-<text x="27" y="36" font-size="21" font-weight="700">人生周历</text>
-<text x="141" y="35" font-size="13">${caption} · ${years} 年</text>
-<text x="796" y="36" font-size="22" font-weight="700" text-anchor="end">${percent}%</text>
-<text x="28" y="61" font-size="13">${today}　·　已度过 ${passed.toLocaleString('en-US')} / ${total.toLocaleString('en-US')} 天</text>
+<rect width="100%" height="100%" rx="12" fill="#0d1117"/>
+<text x="20" y="34" font-size="22" font-weight="600">人生周历</text>
+<text x="134" y="33" font-size="12" letter-spacing="2" fill="#96a5b6">LIFE IN WEEKS</text>
+<text x="20" y="67" font-size="17" font-family="'Songti SC',serif" letter-spacing="1">${reflection}</text>
+<text x="804" y="37" font-size="29" fill="${gold}" font-weight="600" text-anchor="end">${percent}%</text>
+<text x="804" y="66" font-size="14" fill="#adbac7" text-anchor="end">${today}　·　${passed.toLocaleString('en-US')} / ${total.toLocaleString('en-US')} 天</text>
+<path d="M20 87H804" stroke="#30363d"/>
 `;
-for(const {age,from,length,color} of rows){
-  const y=84+age*10;
-  if(age%5===0) svg+=`<text x="43" y="${y+8}" text-anchor="end" font-size="11">${age}</text>`;
+for(const {age,from,length,color,future} of rows){
+  const b=bands.findLastIndex(([start])=>start<=age);
+  const [first,label]=bands[b], last=(bands[b+1]?.[0]??years)-1;
+  const y=108+age*10+b*14;
+  if(age===first){
+    svg+=`<g fill="${color}"><text x="19" y="${y+15}" font-size="17" font-weight="600">${label}</text>
+<text x="19" y="${y+35}" font-size="12">${first}–${last} 岁</text>
+<rect x="81" y="${y}" width="2" height="${(last-first+1)*10-2}" opacity=".6"/></g>`;
+  }
+  if(age%5===0||age===first)svg+=`<text x="110" y="${y+8}" text-anchor="end" font-size="11" fill="#adbac7">${age}</text>`;
   const paths=new Map();
   for(let i=0;i<length;i+=7){
     const end=from+Math.min(length,i+7)*day;
-    const fill=end<=now?color:from+i*day<=now?'#e39a20':'#dde5e6';
-    paths.set(fill,(paths.get(fill)||'')+`M${55+i*2} ${y}h${i===364?5:11}v8h-${i===364?5:11}Z`);
+    const fill=end<=now?color:from+i*day<=now?gold:future;
+    const x=120+i/7*13, width=i===364?6:11;
+    if(fill===gold)svg+=`<rect x="${x-1}" y="${y-1}" width="${width+2}" height="10" rx="2" fill="${gold}" stroke="#fff5ce"/>`;
+    else paths.set(fill,(paths.get(fill)||'')+`M${x} ${y}h${width}v8h-${width}Z`);
   }
-  for(const [fill,d] of paths) svg+=`<path fill="${fill}" d="${d}"/>\n`;
+  for(const [fill,d] of paths)svg+=`<path fill="${fill}" d="${d}"/>\n`;
 }
-[...bands,[0,'本周','#e39a20'],[0,'未来','#dde5e6']].forEach(([,name,color],i)=>{
-  svg+=`<rect x="${55+i*124}" y="${height-31}" width="11" height="11" rx="2" fill="${color}"/><text x="${73+i*124}" y="${height-20}" font-size="13">${name}</text>`;
-});
-writeFileSync('weeks.svg',svg+'</svg>\n');
+svg+=`<path d="M20 ${height-44}H804" stroke="#30363d"/>
+<g font-size="14" fill="#adbac7"><text x="20" y="${height-16}">每行一岁　·　每格一周</text>
+<text x="804" y="${height-16}" text-anchor="end">亮色为过去　　暗色为未来　　<tspan fill="${gold}">◆ 本周</tspan></text></g></svg>\n`;
+writeFileSync('weeks.svg',svg);
