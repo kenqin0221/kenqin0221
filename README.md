@@ -1,0 +1,7 @@
+## 人生格子图 · Life in Weeks
+
+[![人生周历，点击查看每天的格子图](./weeks.svg)](https://kenqin0221.github.io/kenqin0221/)
+
+每行一岁，每格一周。行末的短格是余下的一两天，金色标出本周。
+
+[查看日历，精确到每一天 ↗](https://kenqin0221.github.io/kenqin0221/)
