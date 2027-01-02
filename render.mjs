@@ -1,4 +1,4 @@
-import {readFileSync,writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync,renameSync} from 'node:fs';
 import {calendar,day,bands,eastern,gold,reflection} from './docs/calendar.mjs';
 import {start,years} from './docs/config.mjs';
 
@@ -38,10 +38,13 @@ for(const {age,from,length,color,future} of rows){
 svg+=`<path d="M20 ${height-44}H804" stroke="#30363d"/>
 <g font-size="14" fill="#adbac7"><text x="20" y="${height-16}">每行一岁　·　每格一周</text>
 <text x="804" y="${height-16}" text-anchor="end">亮色为过去　　暗色为未来　　<tspan fill="${gold}">◆ 本周</tspan></text></g></svg>\n`;
-writeFileSync('weeks.svg',svg);
 
-// Change the profile image URL once per Eastern calendar day.
+// GitHub may strip query parameters. Give each day a distinct image path.
 const readme=readFileSync('README.md','utf8');
-const image=/(?:\.|https:\/\/raw\.githubusercontent\.com\/kenqin0221\/kenqin0221\/main)\/weeks\.svg(?:\?v=[\d-]+)?(?=\))/;
-if(!image.test(readme))throw new Error('README is missing the life calendar image');
-writeFileSync('README.md',readme.replace(image,`https://raw.githubusercontent.com/kenqin0221/kenqin0221/main/weeks.svg?v=${today}`));
+const image=/\.\/(weeks-\d{4}-\d{2}-\d{2}\.svg)(?=\))/;
+const previous=readme.match(image)?.[1];
+if(!previous)throw new Error('README is missing the life calendar image');
+const file=`weeks-${today}.svg`;
+if(previous!==file)renameSync(previous,file);
+writeFileSync(file,svg);
+writeFileSync('README.md',readme.replace(image,`./${file}`));
