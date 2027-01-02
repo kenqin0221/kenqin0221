@@ -2,7 +2,7 @@
 
 ## 人生格子图 · Life in Weeks
 
-[![人生周历，点击查看每天的格子图](./weeks.svg?v=2)](https://kenqin0221.github.io/kenqin0221/)
+[![人生周历，点击查看每天的格子图](./weeks.svg?v=2027-01-02)](https://kenqin0221.github.io/kenqin0221/)
 
 每行一岁，每格一周。行末的短格是余下的一两天，亮色是过去，暗色是未来，金色标出本周。周历每天按美国东部时间更新。
 
