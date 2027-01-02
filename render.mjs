@@ -42,6 +42,6 @@ writeFileSync('weeks.svg',svg);
 
 // Change the profile image URL once per Eastern calendar day.
 const readme=readFileSync('README.md','utf8');
-const image=/\.\/weeks\.svg(?:\?v=[\d-]+)?(?=\))/;
+const image=/(?:\.|https:\/\/raw\.githubusercontent\.com\/kenqin0221\/kenqin0221\/main)\/weeks\.svg(?:\?v=[\d-]+)?(?=\))/;
 if(!image.test(readme))throw new Error('README is missing the life calendar image');
-writeFileSync('README.md',readme.replace(image,`./weeks.svg?v=${today}`));
+writeFileSync('README.md',readme.replace(image,`https://raw.githubusercontent.com/kenqin0221/kenqin0221/main/weeks.svg?v=${today}`));
