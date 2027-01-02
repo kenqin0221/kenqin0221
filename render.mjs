@@ -1,4 +1,4 @@
-import {writeFileSync} from 'node:fs';
+import {readFileSync,writeFileSync} from 'node:fs';
 import {calendar,day,bands,eastern,gold,reflection} from './docs/calendar.mjs';
 import {start,years} from './docs/config.mjs';
 
@@ -39,3 +39,9 @@ svg+=`<path d="M20 ${height-44}H804" stroke="#30363d"/>
 <g font-size="14" fill="#adbac7"><text x="20" y="${height-16}">每行一岁　·　每格一周</text>
 <text x="804" y="${height-16}" text-anchor="end">亮色为过去　　暗色为未来　　<tspan fill="${gold}">◆ 本周</tspan></text></g></svg>\n`;
 writeFileSync('weeks.svg',svg);
+
+// Change the profile image URL once per Eastern calendar day.
+const readme=readFileSync('README.md','utf8');
+const image=/\.\/weeks\.svg(?:\?v=[\d-]+)?(?=\))/;
+if(!image.test(readme))throw new Error('README is missing the life calendar image');
+writeFileSync('README.md',readme.replace(image,`./weeks.svg?v=${today}`));
